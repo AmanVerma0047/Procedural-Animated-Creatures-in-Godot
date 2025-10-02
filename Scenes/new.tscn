@@ -1,0 +1,68 @@
+[gd_scene load_steps=7 format=3 uid="uid://baqvbmovw47uk"]
+
+[ext_resource type="Script" uid="uid://dr8tpx6te73t4" path="res://Scripts/new.gd" id="1_5wik4"]
+[ext_resource type="Texture2D" uid="uid://cfs0he7hfjvfr" path="res://Assets/clownfish texture.png" id="2_8neog"]
+
+[sub_resource type="Curve" id="Curve_5wik4"]
+_data = [Vector2(0, 0.433047), 0.0, 0.0, 0, 0, Vector2(0.351438, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_8neog"]
+_data = [Vector2(0, 0.540488), 0.0, 0.0, 0, 0, Vector2(0.242812, 1), 0.12163, 0.12163, 0, 0, Vector2(1, 0.106041), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_p8n75"]
+_data = [Vector2(0.00958467, 0.507069), 0.0, 0.0, 0, 0, Vector2(0.319489, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.131105), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Curve" id="Curve_kn68d"]
+_data = [Vector2(0.00319489, 0.548843), 0.0, 0.0, 0, 0, Vector2(0.348243, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.189589), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="new" type="Node2D"]
+script = ExtResource("1_5wik4")
+radius = 20
+fin_pos = 7
+limb_angle = 0.5
+limb_pos = 2
+
+[node name="body" type="Line2D" parent="."]
+points = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+width = 50.0
+width_curve = SubResource("Curve_5wik4")
+texture = ExtResource("2_8neog")
+texture_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="limb_left" type="Line2D" parent="."]
+z_index = -100
+points = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+width = 20.0
+width_curve = SubResource("Curve_8neog")
+texture = ExtResource("2_8neog")
+texture_mode = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="limb_right" type="Line2D" parent="."]
+z_index = -100
+points = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+width = 20.0
+width_curve = SubResource("Curve_p8n75")
+texture = ExtResource("2_8neog")
+texture_mode = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="fin" type="Line2D" parent="."]
+z_index = -100
+points = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+width = 20.0
+width_curve = SubResource("Curve_kn68d")
+texture_mode = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2

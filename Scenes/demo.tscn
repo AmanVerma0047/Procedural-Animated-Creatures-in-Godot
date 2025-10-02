@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://bux1symsunvfc"]
+
+[ext_resource type="Script" uid="uid://t5mgllbb3jqg" path="res://Scripts/demo.gd" id="1_nsw6b"]
+
+[node name="Demo" type="Node2D"]
+script = ExtResource("1_nsw6b")
+
+[node name="body" type="Line2D" parent="."]
+position = Vector2(581, 119)
+points = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)

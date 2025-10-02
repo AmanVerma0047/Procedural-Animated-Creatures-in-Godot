@@ -1,0 +1,68 @@
+[gd_scene load_steps=5 format=3 uid="uid://dmd82dfd7x2yt"]
+
+[ext_resource type="Script" uid="uid://dlbkais36om70" path="res://Scripts/fish.gd" id="1_twvwo"]
+[ext_resource type="Texture2D" uid="uid://cfs0he7hfjvfr" path="res://Assets/clownfish texture.png" id="2_c4ibo"]
+
+[sub_resource type="Curve" id="Curve_16tbv"]
+_data = [Vector2(0, 0.47365), 0.0, 0.0, 0, 0, Vector2(0.134185, 0.749357), 2.13958, 2.13958, 0, 0, Vector2(0.309904, 0.949871), 0.0, 0.0, 0, 0, Vector2(0.591054, 0.760442), -1.69209, -1.69209, 0, 0, Vector2(1, 0.0976864), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="Curve" id="Curve_pox6b"]
+_limits = [0.189589, 1.0, 0.0255591, 0.980831]
+_data = [Vector2(0.0255591, 0.634378), 0.0, 0.0, 0, 0, Vector2(0.37959, 0.918751), 0.0, 0.0, 0, 0, Vector2(0.980831, 0.189589), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[node name="fish" type="Node2D"]
+script = ExtResource("1_twvwo")
+radius = 20.0
+limb_angle = 0.6
+fin_pos = 7
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = -100
+offset_left = -36.0
+offset_top = -39.0
+offset_right = 1197.0
+offset_bottom = 691.0
+color = Color(0, 0.562217, 0.817048, 1)
+
+[node name="limb_left" type="Line2D" parent="."]
+points = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+width = 30.0
+width_curve = SubResource("Curve_16tbv")
+default_color = Color(0.980392, 0.415686, 0.0392157, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="limb_right" type="Line2D" parent="."]
+points = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+width = 30.0
+width_curve = SubResource("Curve_16tbv")
+default_color = Color(0.980392, 0.415686, 0.0392157, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Fin" type="Line2D" parent="."]
+points = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0)
+width = 30.0
+width_curve = SubResource("Curve_pox6b")
+default_color = Color(0.980392, 0.415686, 0.0392157, 1)
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true
+
+[node name="Body" type="Line2D" parent="."]
+points = PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+width = 50.0
+width_curve = SubResource("Curve_16tbv")
+texture = ExtResource("2_c4ibo")
+texture_mode = 2
+joint_mode = 2
+begin_cap_mode = 2
+end_cap_mode = 2
+antialiased = true

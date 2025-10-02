@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bp5t1v0qrw8y8"]
+
+[ext_resource type="Script" uid="uid://df7780dw3m8c5" path="res://Scripts/test.gd" id="1_lc1oi"]
+
+[node name="Test" type="Node2D"]
+texture_filter = 2
+script = ExtResource("1_lc1oi")
+radius = 100.0
+Size = PackedInt32Array(10, 9, 8, 7, 6, 5, 4, 3, 2, 1)
